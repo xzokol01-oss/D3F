@@ -126,6 +126,15 @@ local Library = {
 	Lights = {},
 }
 
+---Override theme tokens (colors, radii, sizes) before building a window.
+---Example: Library.SetTheme({ Pure = Color3.fromRGB(0, 170, 255), RadiusWindow = 20 })
+function Library.SetTheme(Overrides)
+	if type(Overrides) ~= "table" then return end
+	for Key, Value in pairs(Overrides) do
+		Tokens[Key] = Value
+	end
+end
+
 ---Track a connection so Destroy can kill it.
 local function Track(Conn)
 	table.insert(Library.Connections, Conn)
@@ -2292,6 +2301,8 @@ Window.__index = Window
 function Library:CreateWindow(Options)
 	Options = Options or {}
 	if Options.ConfigFile then self.ConfigFile = Options.ConfigFile end
+	-- Let the caller recolor / resize the whole UI before it is built.
+	if Options.Theme then Library.SetTheme(Options.Theme) end
 
 	-- Kill any previous instance of the library.
 	if GlobalEnv.D3FLibrary and GlobalEnv.D3FLibrary ~= self and GlobalEnv.D3FLibrary.Destroy then
