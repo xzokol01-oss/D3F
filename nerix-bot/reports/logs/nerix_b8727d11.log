@@ -1,0 +1,39 @@
+=== Nerix Deobfuscator Analysis ===
+Dialect: Lua 5.1+ / Luau compatible
+Metrics: tokens=3684, strings=157, funcs=8, entropy=6.496
+[structural_detection] executed=True changes=0 (VERIFIED)
+  detected: dialect=Lua 5.1+ / Luau compatible
+  detected: confirmed:floor_division
+  detected: heuristic:large_string_literal (max_bytes=1901)
+  detected: heuristic:large_table_literal (max_fields=90)
+  detected: heuristic:minified_single_or_few_line_layout
+[nerix_fingerprint] executed=True changes=0 (VERIFIED)
+  detected: top_level_return_call
+  detected: encoded_bytecode_payload(len=1901)
+  detected: container_deflate_buffer_decoder
+  detected: compressed_loadstring_outer_wrapper
+[nerix_devirtualize] executed=True changes=7058 (VERIFIED)
+  detected: protos_decoded=139
+  detected: insns_decoded=7058
+  detected: handlers_classified=256/256
+  changed:  Devirtualized 139 Nerix VM prototypes (7058 instructions, 139 closures lifted)
+  changed:  Lifter cleanup: stripped_nerix_selftest_preamble
+  changed:  Eliminated 1 dead pure decoy/temp statement(s)
+[scope_analysis] executed=True changes=0 (VERIFIED)
+  detected: scopes=7
+  detected: functions=5
+  detected: locals=49
+  detected: upvalues=5
+[string_recovery] executed=True changes=0 (VERIFIED)
+[constant_folding] executed=True changes=23 (VERIFIED)
+  detected: immutable_scalar_constants (18)
+  changed:  Propagated 19 immutable scalar constant read(s)
+  changed:  Folded 4 constant unary expression(s)
+[expression_simplification] executed=True changes=0 (VERIFIED)
+[controlflow_analysis] executed=True changes=0 (VERIFIED)
+[variable_analysis] executed=True changes=18 (VERIFIED)
+  detected: local_symbols (31)
+  detected: functions (5)
+  changed:  Removed 18 unused pure local variable(s)
+[syntax_validation] executed=True changes=0 (VERIFIED)
+  detected: syntax_valid=true
