@@ -2424,14 +2424,11 @@ function Library:CreateWindow(Options)
 	})
 	HeadlineGradient(Brand)
 
-	-- Optional mono tag, top right.
-	local TagLabel
-	if Options.Tag then
-		TagLabel = select(2, Chip(Nav, Options.Tag, {
-			Position = UDim2.new(1, -Tokens.Space5, 0.5, 0),
-			AnchorPoint = Vector2.new(1, 0.5),
-		}))
-	end
+	-- Locked D3F credit, top right. Always shown — not configurable.
+	local TagLabel = select(2, Chip(Nav, "D3F", {
+		Position = UDim2.new(1, -Tokens.Space5, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+	}))
 
 	-- Sidebar: plain column with a right border.
 	local BodyTop = Tokens.NavHeight
@@ -2566,7 +2563,7 @@ function Library:CreateWindow(Options)
 
 	local function UpdateFooter()
 		local KeyName = Self.toggleKey and Self.toggleKey.Name or "—"
-		FooterText.Text = "v" .. VERSION .. "  ·  " .. KeyName
+		FooterText.Text = "D3F  ·  v" .. VERSION .. "  ·  " .. KeyName
 	end
 	Self.updateFooter = UpdateFooter
 	UpdateFooter()
@@ -2622,8 +2619,8 @@ function Library:CreateWindow(Options)
 	return Self
 end
 
-function Window:SetTag(NewText)
-	if self.tagLabel then self.tagLabel.Text = NewText end
+-- D3F credit is locked; this is kept only for API compatibility.
+function Window:SetTag()
 end
 
 function Window:Tab(Options)
