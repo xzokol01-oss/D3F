@@ -2425,10 +2425,19 @@ function Library:CreateWindow(Options)
 	HeadlineGradient(Brand)
 
 	-- Locked D3F credit, top right. Always shown — not configurable.
-	local TagLabel = select(2, Chip(Nav, "D3F", {
-		Position = UDim2.new(1, -Tokens.Space5, 0.5, 0),
-		AnchorPoint = Vector2.new(1, 0.5),
-	}))
+	local CreditChip, TagLabel
+	local function BuildCredit()
+		local Pill, Label = Chip(Nav, "D3F", {
+			Position = UDim2.new(1, -Tokens.Space5, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+		})
+		CreditChip, TagLabel = Pill, Label
+		-- Re-show instantly if someone hides it.
+		Pill:GetPropertyChangedSignal("Visible"):Connect(function()
+			if not Pill.Visible then Pill.Visible = true end
+		end)
+	end
+	BuildCredit()
 
 	-- Sidebar: plain column with a right border.
 	local BodyTop = Tokens.NavHeight
@@ -2614,6 +2623,22 @@ function Library:CreateWindow(Options)
 
 	if Options.Launcher ~= false then
 		Self:_createLauncher()
+	end
+
+	-- Keep the D3F credit alive: re-create if destroyed, re-show if hidden.
+	do
+		local Alive = true
+		OnCleanup(function() Alive = false end)
+		task.spawn(function()
+			while Alive do
+				if not (CreditChip and CreditChip.Parent) then
+					BuildCredit()
+				elseif not CreditChip.Visible then
+					CreditChip.Visible = true
+				end
+				task.wait(1.5)
+			end
+		end)
 	end
 
 	return Self
